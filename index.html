@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blox World</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #111111;
+      color: white;
+    }
+
+    /* NAVBAR */
+    nav {
+      height: 70px;
+      background: #181818;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      gap: 35px;
+      border-bottom: 1px solid #292929;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: #e63946;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .search {
+      margin-left: auto;
+      background: #292929;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 15px;
+      color: white;
+      width: 190px;
+      outline: none;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 55px 30px;
+      background: linear-gradient(120deg, #211010, #111111 65%);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: #e63946;
+    }
+
+    .hero p {
+      color: #aaa;
+      font-size: 18px;
+      max-width: 600px;
+      margin-bottom: 25px;
+    }
+
+    .play-button {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 14px 25px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .play-button:hover {
+      background: #ff4b59;
+    }
+
+    /* GAMES */
+    .games-section {
+      padding: 35px 30px;
+    }
+
+    .games-section h2 {
+      margin-bottom: 20px;
+    }
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .game {
+      background: #1b1b1b;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .game:hover {
+      transform: translateY(-5px);
+    }
+
+    .game-image {
+      height: 140px;
+      background: linear-gradient(135deg, #e63946, #58151b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .game:nth-child(2) .game-image {
+      background: linear-gradient(135deg, #3a86ff, #14213d);
+    }
+
+    .game:nth-child(3) .game-image {
+      background: linear-gradient(135deg, #ffbe0b, #fb5607);
+    }
+
+    .game:nth-child(4) .game-image {
+      background: linear-gradient(135deg, #8338ec, #3a0ca3);
+    }
+
+    .game-info {
+      padding: 15px;
+    }
+
+    .game-info h3 {
+      margin-bottom: 6px;
+    }
+
+    .game-info p {
+      color: #888;
+      font-size: 13px;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 50px;
+      padding: 30px;
+      text-align: center;
+      color: #666;
+      border-top: 1px solid #292929;
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        padding: 0 15px;
+        gap: 15px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .search {
+        width: 130px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">BLOX <span>WORLD</span></div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#games">Games</a>
+      <a href="#">Favorites</a>
+    </div>
+
+    <input
+      class="search"
+      type="text"
+      placeholder="Search games..."
+      onkeyup="searchGames()"
+    >
+  </nav>
+
+  <section class="hero">
+    <h1>Welcome to <span>Blox World</span></h1>
+
+    <p>
+      Discover games, explore new worlds, and find your next favorite adventure.
+    </p>
+
+    <button class="play-button" onclick="scrollToGames()">
+      Explore Games
+    </button>
+  </section>
+
+  <section class="games-section" id="games">
+    <h2>Popular Games</h2>
+
+    <div class="games">
+
+      <div class="game">
+        <div class="game-image">🏙️</div>
+        <div class="game-info">
+          <h3>City Life</h3>
+          <p>Explore the city with your friends.</p>
+        </div>
+      </div>
+
+      <div class="game">
+        <div class="game-image">⚔️</div>
+        <div class="game-info">
+          <h3>Battle Zone</h3>
+          <p>Enter the arena and compete.</p>
+        </div>
+      </div>
+
+      <div class="game">
+        <div class="game-image">🏝️</div>
+        <div class="game-info">
+          <h3>Island Adventure</h3>
+          <p>Explore a mysterious island.</p>
+        </div>
+      </div>
+
+      <div class="game">
+        <div class="game-image">🚀</div>
+        <div class="game-info">
+          <h3>Space Quest</h3>
+          <p>Travel beyond the stars.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Blox World — An original gaming website
+  </footer>
+
+  <script>
+    function scrollToGames() {
+      document.getElementById("games").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    function searchGames() {
+      const search = document.querySelector(".search").value.toLowerCase();
+      const games = document.querySelectorAll(".game");
+
+      games.forEach(game => {
+        const name = game.querySelector("h3").textContent.toLowerCase();
+
+        if (name.includes(search)) {
+          game.style.display = "block";
+        } else {
+          game.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
